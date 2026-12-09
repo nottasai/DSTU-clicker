@@ -34,9 +34,22 @@ def player_name(value):
 
 def parse_arguments():
     """Разбирает параметры запуска игры."""
-    parser = argparse.ArgumentParser(description="Студент-кликер ДГТУ")
-    parser.add_argument("--player", type=str, help="ник игрока")
-    return parser.parse_args()
+    parser = argparse.ArgumentParser(
+        description="Студент-кликер ДГТУ — настрой начальные параметры игры."
+    )
+    parser.add_argument("--player", type=player_name, help="ник игрока (до 16 символов)")
+    parser.add_argument("--balance", type=non_negative_float,
+                        help="начальный баланс в баллах")
+    parser.add_argument("--click-power", type=positive_float,
+                        help="начальная сила клика (баллов за нажатие)")
+    parser.add_argument("--income", type=non_negative_float,
+                        help="начальный пассивный доход (баллов в секунду)")
+    parser.add_argument("--speed", type=positive_float, default=1.0,
+                        help="скорость игрового времени (по умолчанию: 1.0; максимум: 5.0)")
+    args = parser.parse_args()
+    if args.speed > 5.0:
+        parser.error("--speed должен быть в диапазоне от значения больше 0 до 5.0")
+    return args
 
 
 def main():
