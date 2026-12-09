@@ -102,3 +102,55 @@ class Player:
             setattr(self, key, int(data.get(key, getattr(self, key))))
         self.total_earned = float(data.get("total_earned", 0))
         self.total_spent = float(data.get("total_spent", 0))
+
+
+class Upgrade:
+    """Улучшение, которое игрок может покупать за баллы."""
+
+    def __init__(self, name, description, base_price, bonus, kind, color, icon):
+        """Сохраняет параметры улучшения и устанавливает начальный уровень."""
+        self.name = name
+        self.description = description
+        self.base_price = base_price
+        self.bonus = bonus
+        self.kind = kind
+        self.color = color
+        self.icon = icon
+        self.level = 0
+
+    @property
+    def price(self):
+        """Вычисляет стоимость следующего уровня улучшения."""
+        return int(self.base_price * (1.38 ** self.level))
+
+    def buy(self, player):
+        """Покупает улучшение и изменяет соответствующую характеристику игрока."""
+        if not player.spend_points(self.price):
+            return False
+        if self.kind == "click":
+            player._click_power += self.bonus
+        else:
+            player._income += self.bonus
+        self.level += 1
+        player.total_purchases += 1
+        return True
+
+class Achievement:
+    """Достижение с условием открытия и наградой."""
+
+    def __init__(self, name, description, condition, reward, category="Общее"):
+        """Создаёт достижение с условием, наградой и категорией."""
+        self.name = name
+        self.description = description
+        self.condition = condition
+        self.reward = reward
+        self.category = category
+        self.unlocked = False
+
+    def check(self, player):
+        """Проверяет условие достижения и выдаёт награду один раз."""
+        if not self.unlocked and self.condition(player):
+            self.unlocked = True
+            player.add_points(self.reward)
+            return True
+        return False
