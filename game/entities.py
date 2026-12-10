@@ -154,3 +154,77 @@ class Achievement:
             player.add_points(self.reward)
             return True
         return False
+
+
+class Quest:
+    """Задание с прогрессом и одноразовой наградой."""
+
+    def __init__(self, name, description, target, kind, reward):
+        """Создаёт задание с целью, типом прогресса и наградой."""
+        self.name = name
+        self.description = description
+        self.target = target
+        self.kind = kind
+        self.reward = reward
+        self.completed = False
+
+    def get_progress(self, player):
+        """Возвращает текущее значение прогресса задания."""
+        if self.kind == "clicks":
+            return player.total_clicks
+        if self.kind == "purchases":
+            return player.total_purchases
+        if self.kind == "earned":
+            return player.total_earned
+        if self.kind == "level":
+            return player.level
+        if self.kind == "quests":
+            return player.completed_quests
+        return 0
+
+    def check(self, player):
+        """Проверяет выполнение задания и начисляет награду."""
+        if not self.completed and self.get_progress(player) >= self.target:
+            self.completed = True
+            player.completed_quests += 1
+            player.add_points(self.reward)
+            return True
+        return False
+
+class GameEvent:
+    """Базовое событие. Наследники задают тип эффекта."""
+
+    def __init__(self, name, description, duration, multiplier, color, click_multiplier=1.0):
+        """Сохраняет параметры временного игрового события."""
+        self.name = name
+        self.description = description
+        self.duration = duration
+        self.multiplier = multiplier
+        self.click_multiplier = click_multiplier
+        self.color = color
+
+    def apply(self):
+        """Возвращает множитель пассивного дохода события."""
+        return self.multiplier
+
+class PositiveEvent(GameEvent):
+    """Положительное событие: множитель не может быть меньше 1."""
+
+    def __init__(self, name, description, duration, multiplier, click_multiplier=1.0):
+        """Создаёт положительное событие."""
+        super().__init__(name, description, duration, multiplier, (49, 211, 135), click_multiplier)
+
+    def apply(self):
+        """Возвращает положительный множитель дохода."""
+        return max(1.0, self.multiplier)
+
+class NegativeEvent(GameEvent):
+    """Отрицательное событие: множитель не может быть больше 1."""
+
+    def __init__(self, name, description, duration, multiplier, click_multiplier=1.0):
+        """Создаёт отрицательное событие."""
+        super().__init__(name, description, duration, multiplier, (244, 92, 111), click_multiplier)
+
+    def apply(self):
+        """Возвращает отрицательный множитель дохода."""
+        return min(1.0, self.multiplier)
