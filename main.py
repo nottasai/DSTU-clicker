@@ -1,7 +1,7 @@
 """Студент-кликер ДГТУ."""
 
 import argparse
-
+from game.game import StudentClicker
 
 def non_negative_float(value):
     """Преобразует аргумент в неотрицательное число."""
@@ -53,9 +53,10 @@ def parse_arguments():
 
 
 def main():
-    """Точка входа."""
+    """Точка входа: читает аргументы и запускает приложение."""
     args = parse_arguments()
-    print(f"Привет, {args.player}!")
+    game = StudentClicker(args)
+    game.run()
 
 
 if __name__ == "__main__":
