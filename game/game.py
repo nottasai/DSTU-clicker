@@ -176,3 +176,89 @@ class StudentClicker:
             NegativeEvent("Пересдача", "Доход -25%, сила клика -10%", 15, 0.75, 0.90),
             NegativeEvent("Тяжёлая неделя", "Доход и сила клика -50%", 10, 0.5, 0.50),
         ]
+
+
+    def write_log(self, message):
+        """Добавляет запись о событии игры с ником игрока."""
+        try:
+            os.makedirs(os.path.dirname(self.log_path), exist_ok=True)
+            with open(self.log_path, "a", encoding="utf-8") as file:
+                file.write("[{} сек.] {}: {}\n".format(
+                    round(pygame.time.get_ticks() / 1000, 1), self.nickname or "Без ника", message))
+        except OSError:
+            pass
+
+    def toast(self, message):
+        """Показывает короткое уведомление в интерфейсе."""
+        self.toast_text = message
+        self.toast_time = 2.5
+
+    def save_game(self, load=False):
+        """Загружает сохранение или записывает текущий прогресс в JSON."""
+        if load:
+            if not os.path.exists(SAVE_PATH):
+                return
+            try:
+                with open(SAVE_PATH, "r", encoding="utf-8") as file:
+                    data = json.load(file)
+                self.player.load_dict(data.get("player", {}))
+                self.nickname = str(data.get("nickname", "")).strip()[:16]
+                self.awaiting_nickname = not bool(self.nickname)
+                for item, saved in zip(self.upgrades, data.get("upgrades", [])):
+                    item.level = int(saved.get("level", 0))
+                for item, saved in zip(self.achievements, data.get("achievements", [])):
+                    item.unlocked = bool(saved.get("unlocked", False))
+                for item, saved in zip(self.quests, data.get("quests", [])):
+                    item.completed = bool(saved.get("completed", False))
+                self.toast("Сохранение загружено")
+            except (OSError, ValueError, TypeError):
+                self.toast("Ошибка загрузки сохранения")
+            return
+
+        data = {
+            "nickname": self.nickname,
+            "session": {
+                "started_at": self.session_started_at,
+                "last_saved_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+            },
+            "player": self.player.to_dict(),
+            "upgrades": [{"level": item.level} for item in self.upgrades],
+            "achievements": [{"unlocked": item.unlocked} for item in self.achievements],
+            "quests": [{"completed": item.completed} for item in self.quests],
+        }
+        try:
+            os.makedirs(os.path.dirname(SAVE_PATH), exist_ok=True)
+            with open(SAVE_PATH, "w", encoding="utf-8") as file:
+                json.dump(data, file, ensure_ascii=False, indent=4)
+            self.toast("Прогресс успешно сохранён")
+        except OSError:
+            self.toast("Не удалось сохранить игру")
+
+    def save_silent(self):
+        """Сохраняет прогресс без показа уведомления."""
+        data = {
+            "nickname": self.nickname,
+            "session": {
+                "started_at": self.session_started_at,
+                "last_saved_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+            },
+            "player": self.player.to_dict(),
+            "upgrades": [{"level": item.level} for item in self.upgrades],
+            "achievements": [{"unlocked": item.unlocked} for item in self.achievements],
+            "quests": [{"completed": item.completed} for item in self.quests],
+        }
+        try:
+            os.makedirs(os.path.dirname(SAVE_PATH), exist_ok=True)
+            with open(SAVE_PATH, "w", encoding="utf-8") as file:
+                json.dump(data, file, ensure_ascii=False, indent=4)
+        except OSError:
+            pass
+
+    def start_event(self):
+        """Выбирает и запускает случайное временное событие."""
+        self.active_event = random.choice(self.events)
+        self.event_multiplier = self.active_event.apply()
+        self.event_time = self.active_event.duration
+        self.event_wait = random.randint(35, 60)
+        self.toast("Событие: " + self.active_event.name)
+        self.write_log("Началось событие: " + self.active_event.name)
