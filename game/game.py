@@ -616,3 +616,66 @@ class StudentClicker:
 
     save_button = Button((300, 835, 180, 48), "СОХРАНИТЬ", BLUE)
     save_button.draw(self.screen, self.font_small, pygame.mouse.get_pos())
+
+    def draw_nickname_screen(self):
+        """Отрисовывает экран ввода ника при первом запуске."""
+        draw_gradient(self.screen, BG_TOP, BG_BOTTOM)
+        panel = pygame.Rect(390, 250, 660, 360)
+        draw_panel(self.screen, panel, PANEL, BORDER, 24)
+        draw_center(self.screen, "ДОБРО ПОЖАЛОВАТЬ В ДГТУ",
+                    self.font_large, WHITE, (WIDTH // 2, 315))
+        draw_center(self.screen, "Введи свой ник перед началом игры",
+                    self.font, MUTED, (WIDTH // 2, 365))
+        input_rect = pygame.Rect(500, 420, 440, 65)
+        pygame.draw.rect(self.screen, DARK, input_rect, border_radius=12)
+        pygame.draw.rect(self.screen, BLUE, input_rect, 2, border_radius=12)
+        shown_name = self.nickname_input or "Твой ник..."
+        shown_color = WHITE if self.nickname_input else MUTED
+        draw_center(self.screen, shown_name, self.font_large, shown_color, input_rect.center)
+        draw_center(self.screen, "Enter — начать игру   |   максимум 16 символов",
+                    self.font_small, MUTED, (WIDTH // 2, 525))
+        draw_center(self.screen, "Ник будет сохранён в прогрессе и игровых логах",
+                    self.font_small, CYAN, (WIDTH // 2, 560))
+        pygame.display.flip()
+
+    def draw(self):
+        """Выбирает и отрисовывает текущий экран игры."""
+        if self.awaiting_nickname:
+            self.draw_nickname_screen()
+            return
+
+        draw_gradient(self.screen, BG_TOP, BG_BOTTOM)
+        self.draw_header()
+        self.draw_sidebar()
+
+        if self.current_tab == "GAME":
+            self.draw_game()
+        elif self.current_tab == "UPGRADES":
+            self.draw_upgrades()
+        elif self.current_tab == "QUESTS":
+            self.draw_quests()
+        elif self.current_tab == "ACHIEVEMENTS":
+            self.draw_achievements()
+        elif self.current_tab == "EVENTS":
+            self.draw_events()
+        elif self.current_tab == "STATS":
+            self.draw_stats()
+
+        if self.toast_time > 0:
+            rect = pygame.Rect(WIDTH // 2 - 220, HEIGHT - 65, 440, 42)
+            draw_panel(self.screen, rect, PANEL_LIGHT, BORDER, 10)
+            draw_center(self.screen, self.toast_text, self.font_small, WHITE, rect.center)
+
+        pygame.display.flip()
+
+    def run(self):
+        """Запускает главный цикл Pygame до закрытия окна."""
+        while self.running:
+            dt = self.clock.tick(FPS) / 1000
+            dt = min(dt, 0.1) * self.game_speed
+            self.handle_events()
+            self.update(dt)
+            self.draw()
+
+        pygame.quit()
+        sys.exit()
