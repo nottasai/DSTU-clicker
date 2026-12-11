@@ -466,3 +466,71 @@ class StudentClicker:
 
     draw_text(self.screen, value, self.font_large, WHITE, rect.x + 24, rect.y + 58)
     draw_text(self.screen, note, self.font_small, accent, rect.x + 24, rect.y + 103)
+
+    def draw_game(self):
+        """Отрисовывает главный экран игрового процесса."""
+        self.draw_page_title("ТВОЯ СТУДЕНЧЕСКАЯ ЖИЗНЬ",
+                             "Кликай, прокачивайся и закрой эту сессию красиво.")
+
+        click_multiplier = self.active_event.click_multiplier if self.active_event else 1.0
+        effective_click_power = self.player.click_power * click_multiplier
+        effective_income = self.player.income * self.event_multiplier * self.idle_multiplier
+        self.draw_stat_card((300, 235, 250, 135), "Сила клика",
+                            format_number(effective_click_power), "Баллов за нажатие", BLUE)
+        self.draw_stat_card((570, 235, 250, 135), "Пассивный доход",
+                            format_number(effective_income), "Баллов каждую секунду", GREEN)
+        self.draw_stat_card((840, 235, 250, 135), "Всего кликов",
+                            format_number(self.player.total_clicks), "Твои старания", YELLOW)
+        self.draw_stat_card((1110, 235, 250, 135), "Покупки",
+                            str(self.player.total_purchases), "Куплено улучшений", PURPLE)
+
+        main_rect = pygame.Rect(300, 400, 700, 390)
+        draw_panel(self.screen, main_rect, PANEL, BORDER, 24)
+        draw_text(self.screen, "ГЛАВНАЯ ЦЕЛЬ НА СЕГОДНЯ", self.font_tiny, MUTED, 340, 435)
+        draw_center(self.screen, "СДАТЬ ЛАБОРАТОРНУЮ", self.font_medium, WHITE, (650, 485))
+
+        click_rect = pygame.Rect(425, 535, 450, 145)
+        if self.click_scale > 0:
+            click_rect.inflate_ip(-12, -8)
+        pygame.draw.rect(self.screen, GREEN, click_rect, border_radius=22)
+        pygame.draw.rect(self.screen, (117, 255, 190), click_rect, 2, border_radius=22)
+        draw_center(self.screen, "СДАТЬ ЛАБУ", self.font_huge, DARK, click_rect.center)
+        draw_center(self.screen, f"+{format_number(effective_click_power)} баллов за клик",
+                    self.font, MUTED, (650, 722))
+
+        side_rect = pygame.Rect(1030, 400, 330, 390)
+        draw_panel(self.screen, side_rect, PANEL, BORDER, 22)
+        draw_text(self.screen, "ТВОЙ СТАТУС", self.font_tiny, MUTED, 1060, 435)
+        rank = "Первокурсник"
+        if self.player.level >= 5:
+            rank = "Уверенный студент"
+        if self.player.level >= 10:
+            rank = "Старшекурсник"
+        if self.player.level >= 20:
+            rank = "Легенда ДГТУ"
+        draw_text(self.screen, rank, self.font_medium, CYAN, 1060, 470)
+        pygame.draw.line(self.screen, BORDER, (1060, 515), (1330, 515), 1)
+
+        draw_text(self.screen, "АКТИВНОСТЬ", self.font_tiny, MUTED, 1060, 535)
+        if self.idle_penalty_active:
+            draw_text(self.screen, "Заснул на паре", self.font_medium, RED, 1060, 558)
+            draw_text(self.screen, "Пассивный доход -75%", self.font_small, WHITE, 1060, 590)
+        else:
+            draw_text(self.screen, f"До штрафа: {max(0, 30 - self.idle_time):.0f} сек.",
+                      self.font_small, GREEN, 1060, 558)
+
+        draw_text(self.screen, "СЛУЧАЙНОЕ СОБЫТИЕ", self.font_tiny, MUTED, 1060, 625)
+        if self.active_event:
+            draw_text(self.screen, self.active_event.name, self.font_medium,
+                      self.active_event.color, 1060, 660)
+            draw_text(self.screen, self.active_event.description,
+                      self.font_small, WHITE, 1060, 700)
+            draw_text(self.screen, f"Осталось: {self.event_time:.0f} сек.",
+                      self.font_small, MUTED, 1060, 740)
+        else:
+            draw_text(self.screen, "Пока всё спокойно", self.font_medium, WHITE, 1060, 660)
+            draw_text(self.screen, f"Следующее через {self.event_wait:.0f} сек.",
+                      self.font_small, MUTED, 1060, 700)
+
+        save_button = Button((300, 815, 180, 48), "СОХРАНИТЬ", BLUE)
+        save_button.draw(self.screen, self.font_small, pygame.mouse.get_pos())
