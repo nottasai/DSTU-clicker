@@ -534,3 +534,65 @@ class StudentClicker:
 
         save_button = Button((300, 815, 180, 48), "СОХРАНИТЬ", BLUE)
         save_button.draw(self.screen, self.font_small, pygame.mouse.get_pos())
+
+        def draw_upgrades(self):
+            """Отрисовывает список доступных улучшений."""
+            self.draw_page_title("МАГАЗИН УЛУЧШЕНИЙ",
+                                 "Покупай полезные вещи и превращай студенческую жизнь в успех.")
+            visible_top = 215
+            visible_bottom = 835
+            old_clip = self.screen.get_clip()
+            self.screen.set_clip(pygame.Rect(285, visible_top, 1090, visible_bottom - visible_top))
+
+            for index, item in enumerate(self.upgrades):
+                y = 220 + index * 76 - self.scroll_offset
+                rect = pygame.Rect(300, y, 1060, 64)
+                if rect.bottom < visible_top or rect.top > visible_bottom:
+                    continue
+                draw_panel(self.screen, rect, PANEL, BORDER, 13)
+                pygame.draw.circle(self.screen, item.color, (rect.x + 30, rect.centery), 13)
+                draw_center(self.screen, item.icon, self.font_small, DARK, (rect.x + 30, rect.centery))
+                draw_text(self.screen, f"{item.name}  ·  ур. {item.level}",
+                          self.font, WHITE, rect.x + 58, rect.y + 9)
+                draw_text(self.screen, item.description, self.font_small, MUTED,
+                          rect.x + 58, rect.y + 36)
+                bonus = f"+{item.bonus:g} " + ("к силе клика" if item.kind == "click" else "баллов/сек")
+                draw_text(self.screen, bonus, self.font_small, item.color, 790, rect.y + 22)
+                affordable = self.player.points >= item.price
+                button = Button((1115, y + 10, 220, 44),
+                                "Купить · " + format_number(item.price),
+                                GREEN if affordable else (65, 75, 96),
+                                DARK if affordable else MUTED)
+                button.draw(self.screen, self.font_small, pygame.mouse.get_pos(), 9)
+
+            self.screen.set_clip(old_clip)
+            draw_text(self.screen, "Прокручивай список колёсиком мыши",
+                      self.font_tiny, MUTED, 305, 855)
+
+        def draw_quests(self):
+            """Отрисовывает задания и их прогресс."""
+            self.draw_page_title("ЗАДАНИЯ",
+                                 "Выполняй цели, получай награды и доказывай, что ты не зря поступил в ДГТУ.")
+            old_clip = self.screen.get_clip()
+            self.screen.set_clip(pygame.Rect(285, 215, 1090, 620))
+            for index, quest in enumerate(self.quests):
+                y = 220 + index * 105 - self.scroll_offset
+                rect = pygame.Rect(300, y, 1060, 88)
+                if rect.bottom < 215 or rect.top > 835:
+                    continue
+                draw_panel(self.screen, rect, PANEL, BORDER, 14)
+                color = GREEN if quest.completed else BLUE
+                pygame.draw.circle(self.screen, color, (rect.x + 30, rect.y + 30), 8)
+                draw_text(self.screen, quest.name, self.font_medium, WHITE, rect.x + 55, rect.y + 12)
+                draw_text(self.screen, quest.description, self.font_small, MUTED,
+                          rect.x + 55, rect.y + 47)
+                progress = min(quest.target, quest.get_progress(self.player))
+                percent = min(1, progress / max(1, quest.target))
+                pygame.draw.rect(self.screen, (49, 61, 84), (rect.x + 55, rect.y + 72, 560, 6), border_radius=3)
+                pygame.draw.rect(self.screen, color, (rect.x + 55, rect.y + 72, int(560 * percent), 6), border_radius=3)
+                status = "ВЫПОЛНЕНО" if quest.completed else f"{format_number(progress)} / {format_number(quest.target)}"
+                draw_text(self.screen, status, self.font_small, color, 860, rect.y + 30)
+                draw_text(self.screen, f"+{quest.reward} баллов", self.font, YELLOW, 1110, rect.y + 30)
+            self.screen.set_clip(old_clip)
+            draw_text(self.screen, "Колёсико мыши — прокрутка заданий",
+                      self.font_tiny, MUTED, 305, 855)
