@@ -262,3 +262,97 @@ class StudentClicker:
         self.event_wait = random.randint(35, 60)
         self.toast("Событие: " + self.active_event.name)
         self.write_log("Началось событие: " + self.active_event.name)
+
+    def update(self, dt):
+        """Обновляет игровое время, доход, события и прогресс."""
+        if self.awaiting_nickname:
+            return
+
+        self.idle_time += dt
+        if self.idle_time >= 30 and not self.idle_penalty_active:
+            self.idle_penalty_active = True
+            self.idle_multiplier = 0.25
+            self.toast("Заснул на паре: пассивный доход -75%")
+            self.write_log("Штраф «Заснул на паре» активирован (-75% пассивного дохода)")
+
+        self.player.update(dt, self.event_multiplier * self.idle_multiplier)
+        self.click_scale = max(0, self.click_scale - dt)
+        self.toast_time = max(0, self.toast_time - dt)
+
+        if self.active_event:
+            self.event_time -= dt
+            if self.event_time <= 0:
+                finished_event = self.active_event
+                if finished_event.name == "Коллоквиум":
+                    self.player.completed_colloquiums += 1
+                    self.toast("Коллоквиум пережит! Событие завершено")
+                else:
+                    self.toast("Событие завершилось")
+                self.write_log("Завершилось событие: " + finished_event.name)
+                self.active_event = None
+                self.event_multiplier = 1.0
+        else:
+            self.event_wait -= dt
+            if self.event_wait <= 0:
+                self.start_event()
+
+        for achievement in self.achievements:
+            if achievement.check(self.player):
+                self.toast("Достижение открыто: " + achievement.name)
+
+        for quest in self.quests:
+            if quest.check(self.player):
+                self.toast("Задание выполнено: " + quest.name)
+
+    def tab_rect(self, index):
+        """Возвращает прямоугольник кнопки выбранной вкладки."""
+        return pygame.Rect(28, 190 + index * 76, 224, 58)
+
+    def handle_click(self, position):
+        """Обрабатывает нажатия мыши в текущей вкладке."""
+        for index, (key, label, icon) in enumerate(self.tabs):
+            if self.tab_rect(index).collidepoint(position):
+                self.current_tab = key
+                self.scroll_offset = 0
+                return
+
+        if self.current_tab == "GAME":
+            if pygame.Rect(425, 535, 450, 145).collidepoint(position):
+                click_multiplier = self.active_event.click_multiplier if self.active_event else 1.0
+                self.player.click(click_multiplier)
+                self.idle_time = 0.0
+                if self.idle_penalty_active:
+                    self.idle_penalty_active = False
+                    self.idle_multiplier = 1.0
+                    self.toast("Ты проснулся! Штраф снят")
+                    self.write_log("Штраф «Заснул на паре» снят после клика")
+                self.click_scale = 0.14
+                return
+            if pygame.Rect(300, 815, 180, 48).collidepoint(position):
+                self.save_game()
+                return
+
+        elif self.current_tab == "UPGRADES":
+            for index, item in enumerate(self.upgrades):
+                y = 205 + index * 76 - self.scroll_offset
+                if pygame.Rect(1115, y + 15, 205, 45).collidepoint(position):
+                    if item.buy(self.player):
+                        self.toast("Куплено: " + item.name)
+                    else:
+                        self.toast("Недостаточно баллов")
+                    return
+
+        elif self.current_tab == "QUESTS":
+            for index, item in enumerate(self.quests):
+                y = 210 + index * 105 - self.scroll_offset
+                if pygame.Rect(1110, y + 26, 205, 43).collidepoint(position):
+                    if item.completed:
+                        self.toast("Это задание уже выполнено")
+                    else:
+                        self.toast("Выполняй условие задания")
+                    return
+
+        elif self.current_tab == "STATS":
+            if pygame.Rect(300, 815, 180, 48).collidepoint(position):
+                self.save_game()
+                return
