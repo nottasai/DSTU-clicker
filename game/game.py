@@ -596,3 +596,23 @@ class StudentClicker:
             self.screen.set_clip(old_clip)
             draw_text(self.screen, "Колёсико мыши — прокрутка заданий",
                       self.font_tiny, MUTED, 305, 855)
+
+    cards = [
+        ("Всего кликов", format_number(self.player.total_clicks), "Нажатий по кнопке", BLUE),
+        ("Всего заработано", format_number(self.player.total_earned), "Баллов за всё время", YELLOW),
+        ("Потрачено", format_number(self.player.total_spent), "Инвестиции в развитие", ORANGE),
+        ("Покупки", str(self.player.total_purchases), "Уровни улучшений", GREEN),
+        ("Уровень", str(self.player.level), "Твой академический уровень", CYAN),
+        ("Выполнено заданий", str(self.player.completed_quests), "Закрытые цели", PURPLE),
+        ("Сила клика", format_number(self.player.click_power), "Баллов за нажатие", BLUE),
+        ("Пассивный доход", format_number(self.player.income), "Баллов в секунду", GREEN),
+    ]
+    for index, (name, value, note, color) in enumerate(cards):
+        col = index % 2
+        row = index // 2
+        x = 300 + col * 540
+        y = 235 + row * 145
+        self.draw_stat_card((x, y, 510, 120), name, value, note, color)
+
+    save_button = Button((300, 835, 180, 48), "СОХРАНИТЬ", BLUE)
+    save_button.draw(self.screen, self.font_small, pygame.mouse.get_pos())
