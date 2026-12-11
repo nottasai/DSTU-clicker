@@ -356,3 +356,38 @@ class StudentClicker:
             if pygame.Rect(300, 815, 180, 48).collidepoint(position):
                 self.save_game()
                 return
+
+    def handle_events(self):
+        """Обрабатывает события Pygame и клавиатурное управление."""
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                self.save_silent()
+                self.running = False
+
+            elif event.type == pygame.MOUSEWHEEL:
+                if not self.awaiting_nickname and self.current_tab in ("UPGRADES", "QUESTS", "ACHIEVEMENTS"):
+                    self.scroll_offset = max(0, min(900, self.scroll_offset - event.y * 55))
+
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if not self.awaiting_nickname:
+                    self.handle_click(event.pos)
+
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    self.save_silent()
+                    self.running = False
+                elif self.awaiting_nickname:
+                    if event.key == pygame.K_RETURN:
+                        nickname = self.nickname_input.strip()
+                        if nickname:
+                            self.nickname = nickname[:16]
+                            self.awaiting_nickname = False
+                            self.toast(f"Добро пожаловать, {self.nickname}!")
+                            self.write_log("Игрок начал новую сессию")
+                            self.save_silent()
+                    elif event.key == pygame.K_BACKSPACE:
+                        self.nickname_input = self.nickname_input[:-1]
+                    elif event.unicode.isprintable() and len(self.nickname_input) < 16:
+                        self.nickname_input += event.unicode
+                elif event.key == pygame.K_s and pygame.key.get_mods() & pygame.KMOD_CTRL:
+                    self.save_game()
