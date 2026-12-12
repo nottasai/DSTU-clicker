@@ -7,5 +7,4 @@ venv/
 .vscode/
 saves/
 logs/
-docs/_build/
 *.json

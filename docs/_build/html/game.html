@@ -1,0 +1,613 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ru" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Модули игры &mdash; документация DSTU-clicker 1.0</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=9ca2116e"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=cd1d70c9"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="prev" title="DSTU-clicker documentation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            DSTU-clicker
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Поиск в документации" aria-label="Поиск в документации" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Меню навигации">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Модули игры</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#game.utils.draw_center"><code class="docutils literal notranslate"><span class="pre">draw_center()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#game.utils.draw_gradient"><code class="docutils literal notranslate"><span class="pre">draw_gradient()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#game.utils.draw_panel"><code class="docutils literal notranslate"><span class="pre">draw_panel()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#game.utils.draw_text"><code class="docutils literal notranslate"><span class="pre">draw_text()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#game.utils.format_number"><code class="docutils literal notranslate"><span class="pre">format_number()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#game.entities.Achievement"><code class="docutils literal notranslate"><span class="pre">Achievement</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Achievement.check"><code class="docutils literal notranslate"><span class="pre">Achievement.check()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#game.entities.GameEvent"><code class="docutils literal notranslate"><span class="pre">GameEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.GameEvent.apply"><code class="docutils literal notranslate"><span class="pre">GameEvent.apply()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#game.entities.NegativeEvent"><code class="docutils literal notranslate"><span class="pre">NegativeEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.NegativeEvent.apply"><code class="docutils literal notranslate"><span class="pre">NegativeEvent.apply()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#game.entities.Player"><code class="docutils literal notranslate"><span class="pre">Player</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.add_experience"><code class="docutils literal notranslate"><span class="pre">Player.add_experience()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.add_points"><code class="docutils literal notranslate"><span class="pre">Player.add_points()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.click"><code class="docutils literal notranslate"><span class="pre">Player.click()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.click_power"><code class="docutils literal notranslate"><span class="pre">Player.click_power</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.income"><code class="docutils literal notranslate"><span class="pre">Player.income</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.load_dict"><code class="docutils literal notranslate"><span class="pre">Player.load_dict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.points"><code class="docutils literal notranslate"><span class="pre">Player.points</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.set_starting_values"><code class="docutils literal notranslate"><span class="pre">Player.set_starting_values()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.spend_points"><code class="docutils literal notranslate"><span class="pre">Player.spend_points()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.to_dict"><code class="docutils literal notranslate"><span class="pre">Player.to_dict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Player.update"><code class="docutils literal notranslate"><span class="pre">Player.update()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#game.entities.PositiveEvent"><code class="docutils literal notranslate"><span class="pre">PositiveEvent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.PositiveEvent.apply"><code class="docutils literal notranslate"><span class="pre">PositiveEvent.apply()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#game.entities.Quest"><code class="docutils literal notranslate"><span class="pre">Quest</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Quest.check"><code class="docutils literal notranslate"><span class="pre">Quest.check()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Quest.get_progress"><code class="docutils literal notranslate"><span class="pre">Quest.get_progress()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#game.entities.Upgrade"><code class="docutils literal notranslate"><span class="pre">Upgrade</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Upgrade.buy"><code class="docutils literal notranslate"><span class="pre">Upgrade.buy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.entities.Upgrade.price"><code class="docutils literal notranslate"><span class="pre">Upgrade.price</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#game.ui.Button"><code class="docutils literal notranslate"><span class="pre">Button</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#game.ui.Button.clicked"><code class="docutils literal notranslate"><span class="pre">Button.clicked()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.ui.Button.draw"><code class="docutils literal notranslate"><span class="pre">Button.draw()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#game.game.StudentClicker"><code class="docutils literal notranslate"><span class="pre">StudentClicker</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.create_achievements"><code class="docutils literal notranslate"><span class="pre">StudentClicker.create_achievements()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.create_events"><code class="docutils literal notranslate"><span class="pre">StudentClicker.create_events()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.create_quests"><code class="docutils literal notranslate"><span class="pre">StudentClicker.create_quests()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.create_upgrades"><code class="docutils literal notranslate"><span class="pre">StudentClicker.create_upgrades()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_achievements"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_achievements()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_events"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_events()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_game"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_game()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_header"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_header()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_nickname_screen"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_nickname_screen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_page_title"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_page_title()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_quests"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_quests()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_sidebar"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_sidebar()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_stat_card"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_stat_card()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_stats"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_stats()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.draw_upgrades"><code class="docutils literal notranslate"><span class="pre">StudentClicker.draw_upgrades()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.handle_click"><code class="docutils literal notranslate"><span class="pre">StudentClicker.handle_click()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.handle_events"><code class="docutils literal notranslate"><span class="pre">StudentClicker.handle_events()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.run"><code class="docutils literal notranslate"><span class="pre">StudentClicker.run()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.save_game"><code class="docutils literal notranslate"><span class="pre">StudentClicker.save_game()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.save_silent"><code class="docutils literal notranslate"><span class="pre">StudentClicker.save_silent()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.start_event"><code class="docutils literal notranslate"><span class="pre">StudentClicker.start_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.tab_rect"><code class="docutils literal notranslate"><span class="pre">StudentClicker.tab_rect()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.toast"><code class="docutils literal notranslate"><span class="pre">StudentClicker.toast()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.update"><code class="docutils literal notranslate"><span class="pre">StudentClicker.update()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game.game.StudentClicker.write_log"><code class="docutils literal notranslate"><span class="pre">StudentClicker.write_log()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.non_negative_float"><code class="docutils literal notranslate"><span class="pre">non_negative_float()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.parse_arguments"><code class="docutils literal notranslate"><span class="pre">parse_arguments()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.player_name"><code class="docutils literal notranslate"><span class="pre">player_name()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#main.positive_float"><code class="docutils literal notranslate"><span class="pre">positive_float()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Меню навигации для мобильных устройств" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">DSTU-clicker</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Навигация по страницам">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Модули игры</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/game.rst.txt" rel="nofollow"> Просмотреть исходный код страницы</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-game.constants">
+<span id="id1"></span><h1>Модули игры<a class="headerlink" href="#module-game.constants" title="Ссылка на этот заголовок"></a></h1>
+<p>Константы игры: размеры, цвета и пути к файлам.</p>
+<p id="module-game.utils">Вспомогательные функции для форматирования чисел и отрисовки.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="game.utils.draw_center">
+<span class="sig-prename descclassname"><span class="pre">game.utils.</span></span><span class="sig-name descname"><span class="pre">draw_center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">font</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.utils.draw_center" title="Ссылка на это определение"></a></dt>
+<dd><p>Выводит текст по центру координат.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.utils.draw_gradient">
+<span class="sig-prename descclassname"><span class="pre">game.utils.</span></span><span class="sig-name descname"><span class="pre">draw_gradient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom_color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.utils.draw_gradient" title="Ссылка на это определение"></a></dt>
+<dd><p>Рисует вертикальный градиент фона.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.utils.draw_panel">
+<span class="sig-prename descclassname"><span class="pre">game.utils.</span></span><span class="sig-name descname"><span class="pre">draw_panel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">border</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">18</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.utils.draw_panel" title="Ссылка на это определение"></a></dt>
+<dd><p>Рисует карточку интерфейса.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.utils.draw_text">
+<span class="sig-prename descclassname"><span class="pre">game.utils.</span></span><span class="sig-name descname"><span class="pre">draw_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">font</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.utils.draw_text" title="Ссылка на это определение"></a></dt>
+<dd><p>Выводит текст в указанной точке.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.utils.format_number">
+<span class="sig-prename descclassname"><span class="pre">game.utils.</span></span><span class="sig-name descname"><span class="pre">format_number</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.utils.format_number" title="Ссылка на это определение"></a></dt>
+<dd><p>Показывает большие числа в компактном формате.</p>
+</dd></dl>
+
+<p id="module-game.entities">Игровые сущности: игрок, улучшения, достижения, задания и события.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.entities.Achievement">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">Achievement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">condition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">category</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Общее'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Achievement" title="Ссылка на это определение"></a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Достижение с условием открытия и наградой.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Achievement.check">
+<span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Achievement.check" title="Ссылка на это определение"></a></dt>
+<dd><p>Проверяет условие достижения и выдаёт награду один раз.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.entities.GameEvent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">GameEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">click_multiplier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.GameEvent" title="Ссылка на это определение"></a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Базовое событие. Наследники задают тип эффекта.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.GameEvent.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.GameEvent.apply" title="Ссылка на это определение"></a></dt>
+<dd><p>Возвращает множитель пассивного дохода события.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.entities.NegativeEvent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">NegativeEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">click_multiplier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.NegativeEvent" title="Ссылка на это определение"></a></dt>
+<dd><p>Базовые классы: <a class="reference internal" href="#game.entities.GameEvent" title="game.entities.GameEvent"><code class="xref py py-class docutils literal notranslate"><span class="pre">GameEvent</span></code></a></p>
+<p>Отрицательное событие: множитель не может быть больше 1.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.NegativeEvent.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.NegativeEvent.apply" title="Ссылка на это определение"></a></dt>
+<dd><p>Возвращает отрицательный множитель дохода.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.entities.Player">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">Player</span></span><a class="headerlink" href="#game.entities.Player" title="Ссылка на это определение"></a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Состояние игрока: баллы, сила клика, доход и статистика.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Player.add_experience">
+<span class="sig-name descname"><span class="pre">add_experience</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amount</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Player.add_experience" title="Ссылка на это определение"></a></dt>
+<dd><p>Добавляет опыт и повышает уровень при достижении порога.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Player.add_points">
+<span class="sig-name descname"><span class="pre">add_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amount</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Player.add_points" title="Ссылка на это определение"></a></dt>
+<dd><p>Начисляет баллы, учитывает заработок и добавляет опыт.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Player.click">
+<span class="sig-name descname"><span class="pre">click</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Player.click" title="Ссылка на это определение"></a></dt>
+<dd><p>Обрабатывает клик и начисляет баллы с учётом множителя.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="game.entities.Player.click_power">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">click_power</span></span><a class="headerlink" href="#game.entities.Player.click_power" title="Ссылка на это определение"></a></dt>
+<dd><p>Возвращает количество баллов за обычный клик.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="game.entities.Player.income">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">income</span></span><a class="headerlink" href="#game.entities.Player.income" title="Ссылка на это определение"></a></dt>
+<dd><p>Возвращает пассивный доход в секунду.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Player.load_dict">
+<span class="sig-name descname"><span class="pre">load_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Player.load_dict" title="Ссылка на это определение"></a></dt>
+<dd><p>Восстанавливает состояние игрока из словаря сохранения.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="game.entities.Player.points">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">points</span></span><a class="headerlink" href="#game.entities.Player.points" title="Ссылка на это определение"></a></dt>
+<dd><p>Возвращает текущий баланс игрока.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Player.set_starting_values">
+<span class="sig-name descname"><span class="pre">set_starting_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">balance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">click_power</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">income</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Player.set_starting_values" title="Ссылка на это определение"></a></dt>
+<dd><p>Применяет явно заданные стартовые характеристики игрока.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Player.spend_points">
+<span class="sig-name descname"><span class="pre">spend_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">amount</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Player.spend_points" title="Ссылка на это определение"></a></dt>
+<dd><p>Списывает баллы, если на балансе достаточно средств.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Player.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Player.to_dict" title="Ссылка на это определение"></a></dt>
+<dd><p>Преобразует состояние игрока в словарь для JSON-сохранения.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Player.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delta_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Player.update" title="Ссылка на это определение"></a></dt>
+<dd><p>Начисляет пассивный доход за прошедшее игровое время.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.entities.PositiveEvent">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">PositiveEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multiplier</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">click_multiplier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.PositiveEvent" title="Ссылка на это определение"></a></dt>
+<dd><p>Базовые классы: <a class="reference internal" href="#game.entities.GameEvent" title="game.entities.GameEvent"><code class="xref py py-class docutils literal notranslate"><span class="pre">GameEvent</span></code></a></p>
+<p>Положительное событие: множитель не может быть меньше 1.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.PositiveEvent.apply">
+<span class="sig-name descname"><span class="pre">apply</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.PositiveEvent.apply" title="Ссылка на это определение"></a></dt>
+<dd><p>Возвращает положительный множитель дохода.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.entities.Quest">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">Quest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Quest" title="Ссылка на это определение"></a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Задание с прогрессом и одноразовой наградой.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Quest.check">
+<span class="sig-name descname"><span class="pre">check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Quest.check" title="Ссылка на это определение"></a></dt>
+<dd><p>Проверяет выполнение задания и начисляет награду.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Quest.get_progress">
+<span class="sig-name descname"><span class="pre">get_progress</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Quest.get_progress" title="Ссылка на это определение"></a></dt>
+<dd><p>Возвращает текущее значение прогресса задания.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.entities.Upgrade">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.entities.</span></span><span class="sig-name descname"><span class="pre">Upgrade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_price</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bonus</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">icon</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Upgrade" title="Ссылка на это определение"></a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Улучшение, которое игрок может покупать за баллы.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.entities.Upgrade.buy">
+<span class="sig-name descname"><span class="pre">buy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.entities.Upgrade.buy" title="Ссылка на это определение"></a></dt>
+<dd><p>Покупает улучшение и изменяет соответствующую характеристику игрока.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="game.entities.Upgrade.price">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">price</span></span><a class="headerlink" href="#game.entities.Upgrade.price" title="Ссылка на это определение"></a></dt>
+<dd><p>Вычисляет стоимость следующего уровня улучшения.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-game.ui">Элементы интерфейса: кнопки.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.ui.Button">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.ui.</span></span><span class="sig-name descname"><span class="pre">Button</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(61,</span> <span class="pre">166,</span> <span class="pre">245)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text_color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(241,</span> <span class="pre">245,</span> <span class="pre">252)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.ui.Button" title="Ссылка на это определение"></a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Простая кнопка интерфейса.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.ui.Button.clicked">
+<span class="sig-name descname"><span class="pre">clicked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.ui.Button.clicked" title="Ссылка на это определение"></a></dt>
+<dd><p>Проверяет, попала ли позиция мыши внутрь кнопки.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.ui.Button.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">font</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mouse_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.ui.Button.draw" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает кнопку и учитывает наведение курсора.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-game.game">Главный класс приложения: игровой цикл, экраны, сохранение и управление.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.game.StudentClicker">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">game.game.</span></span><span class="sig-name descname"><span class="pre">StudentClicker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker" title="Ссылка на это определение"></a></dt>
+<dd><p>Базовые классы: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Главное приложение: игровой цикл, экраны, сохранение и управление.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.create_achievements">
+<span class="sig-name descname"><span class="pre">create_achievements</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.create_achievements" title="Ссылка на это определение"></a></dt>
+<dd><p>Создаёт список достижений и их условий.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.create_events">
+<span class="sig-name descname"><span class="pre">create_events</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.create_events" title="Ссылка на это определение"></a></dt>
+<dd><p>Создаёт набор повторяющихся временных событий.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.create_quests">
+<span class="sig-name descname"><span class="pre">create_quests</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.create_quests" title="Ссылка на это определение"></a></dt>
+<dd><p>Создаёт список игровых заданий.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.create_upgrades">
+<span class="sig-name descname"><span class="pre">create_upgrades</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.create_upgrades" title="Ссылка на это определение"></a></dt>
+<dd><p>Создаёт список доступных улучшений.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw" title="Ссылка на это определение"></a></dt>
+<dd><p>Выбирает и отрисовывает текущий экран игры.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_achievements">
+<span class="sig-name descname"><span class="pre">draw_achievements</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_achievements" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает список достижений.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_events">
+<span class="sig-name descname"><span class="pre">draw_events</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_events" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает активное событие и полный список событий.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_game">
+<span class="sig-name descname"><span class="pre">draw_game</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_game" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает главный экран игрового процесса.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_header">
+<span class="sig-name descname"><span class="pre">draw_header</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_header" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает верхнюю панель с ником, балансом и уровнем.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_nickname_screen">
+<span class="sig-name descname"><span class="pre">draw_nickname_screen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_nickname_screen" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает экран ввода ника при первом запуске.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_page_title">
+<span class="sig-name descname"><span class="pre">draw_page_title</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">subtitle</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_page_title" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает заголовок и пояснение страницы.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_quests">
+<span class="sig-name descname"><span class="pre">draw_quests</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_quests" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает задания и их прогресс.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_sidebar">
+<span class="sig-name descname"><span class="pre">draw_sidebar</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_sidebar" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает боковую навигацию и карточку игрока.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_stat_card">
+<span class="sig-name descname"><span class="pre">draw_stat_card</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">note</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accent</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_stat_card" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает карточку с игровой характеристикой.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_stats">
+<span class="sig-name descname"><span class="pre">draw_stats</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_stats" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает статистику игрока.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.draw_upgrades">
+<span class="sig-name descname"><span class="pre">draw_upgrades</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.draw_upgrades" title="Ссылка на это определение"></a></dt>
+<dd><p>Отрисовывает список доступных улучшений.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.handle_click">
+<span class="sig-name descname"><span class="pre">handle_click</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.handle_click" title="Ссылка на это определение"></a></dt>
+<dd><p>Обрабатывает нажатия мыши в текущей вкладке.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.handle_events">
+<span class="sig-name descname"><span class="pre">handle_events</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.handle_events" title="Ссылка на это определение"></a></dt>
+<dd><p>Обрабатывает события Pygame и клавиатурное управление.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.run" title="Ссылка на это определение"></a></dt>
+<dd><p>Запускает главный цикл Pygame до закрытия окна.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.save_game">
+<span class="sig-name descname"><span class="pre">save_game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">load</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.save_game" title="Ссылка на это определение"></a></dt>
+<dd><p>Загружает сохранение или записывает текущий прогресс в JSON.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.save_silent">
+<span class="sig-name descname"><span class="pre">save_silent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.save_silent" title="Ссылка на это определение"></a></dt>
+<dd><p>Сохраняет прогресс без показа уведомления.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.start_event">
+<span class="sig-name descname"><span class="pre">start_event</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.start_event" title="Ссылка на это определение"></a></dt>
+<dd><p>Выбирает и запускает случайное временное событие.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.tab_rect">
+<span class="sig-name descname"><span class="pre">tab_rect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.tab_rect" title="Ссылка на это определение"></a></dt>
+<dd><p>Возвращает прямоугольник кнопки выбранной вкладки.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.toast">
+<span class="sig-name descname"><span class="pre">toast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.toast" title="Ссылка на это определение"></a></dt>
+<dd><p>Показывает короткое уведомление в интерфейсе.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.update" title="Ссылка на это определение"></a></dt>
+<dd><p>Обновляет игровое время, доход, события и прогресс.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.game.StudentClicker.write_log">
+<span class="sig-name descname"><span class="pre">write_log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#game.game.StudentClicker.write_log" title="Ссылка на это определение"></a></dt>
+<dd><p>Добавляет запись о событии игры с ником игрока.</p>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-main">Студент-кликер ДГТУ.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="main.main">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#main.main" title="Ссылка на это определение"></a></dt>
+<dd><p>Точка входа: читает аргументы и запускает приложение.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.non_negative_float">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">non_negative_float</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#main.non_negative_float" title="Ссылка на это определение"></a></dt>
+<dd><p>Преобразует аргумент в неотрицательное число.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.parse_arguments">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">parse_arguments</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#main.parse_arguments" title="Ссылка на это определение"></a></dt>
+<dd><p>Разбирает параметры запуска игры.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> – Список аргументов. Если не передан, используется sys.argv.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Пространство имён с настройками игры.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.player_name">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">player_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#main.player_name" title="Ссылка на это определение"></a></dt>
+<dd><p>Проверяет ник игрока.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.positive_float">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">positive_float</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#main.positive_float" title="Ссылка на это определение"></a></dt>
+<dd><p>Преобразует аргумент в положительное число.</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Нижняя область">
+        <a href="index.html" class="btn btn-neutral float-left" title="DSTU-clicker documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Предыдущая</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Авторские права 2026, Кравченко Е.Р., Сысоенко К.П., Бирзула Н.А.. </p>
+  </div>
+
+  Собрано при помощи <a href="https://www.sphinx-doc.org/">Sphinx</a> с использованием
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">темы,</a>
+    предоставленной <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
