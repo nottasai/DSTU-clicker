@@ -1,7 +1,7 @@
 """Элементы интерфейса: кнопки."""
 
 import pygame
-from game.utils import draw_center
+from .utils import draw_center
 
 
 class Button:

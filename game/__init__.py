@@ -1,6 +1,6 @@
 """Пакет игры «Студент-кликер ДГТУ»."""
 
-from game.constants import *
-from game.utils import *
-from game.entities import *
-from game.ui import Button
+from .constants import *
+from .utils import *
+from .entities import *
+from .ui import Button

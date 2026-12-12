@@ -1,7 +1,10 @@
 """Тесты игровых сущностей."""
 
 import unittest
-from game.entities import Player
+from game.entities import (
+    Player, Upgrade, Achievement, Quest,
+    PositiveEvent, NegativeEvent
+)
 
 class TestPlayer(unittest.TestCase):
     """Проверяет класс Player."""
@@ -65,6 +68,101 @@ class TestPlayer(unittest.TestCase):
         self.assertEqual(new_player.points, 0.0)
         self.assertEqual(new_player.click_power, 1.0)
         self.assertEqual(new_player.income, 0.0)
+
+
+
+class TestUpgrade(unittest.TestCase):
+    """Проверяет класс Upgrade."""
+
+    def setUp(self):
+        self.player = Player()
+        self.upgrade = Upgrade("Тест", "Описание", 100, 5, "click", (0, 0, 0), "Т")
+
+    def test_price_initial(self):
+        self.assertEqual(self.upgrade.price, 100)
+
+    def test_price_grows(self):
+        self.player.add_points(1000)
+        self.upgrade.buy(self.player)
+        self.assertGreater(self.upgrade.price, 100)
+
+    def test_buy_click_upgrade(self):
+        self.player.add_points(100)
+        self.assertTrue(self.upgrade.buy(self.player))
+        self.assertEqual(self.player.click_power, 6.0)
+        self.assertEqual(self.upgrade.level, 1)
+
+    def test_buy_income_upgrade(self):
+        upgrade = Upgrade("Доход", "Описание", 100, 2.5, "income", (0, 0, 0), "Д")
+        self.player.add_points(100)
+        self.assertTrue(upgrade.buy(self.player))
+        self.assertEqual(self.player.income, 2.5)
+
+    def test_buy_not_enough_points(self):
+        self.assertFalse(self.upgrade.buy(self.player))
+        self.assertEqual(self.upgrade.level, 0)
+
+
+
+class TestAchievement(unittest.TestCase):
+    """Проверяет класс Achievement."""
+
+    def test_unlock(self):
+        player = Player()
+        ach = Achievement("Тест", "Описание", lambda p: p.total_clicks >= 1, 50)
+        self.assertFalse(ach.unlocked)
+        player.click()
+        self.assertTrue(ach.check(player))
+        self.assertTrue(ach.unlocked)
+        self.assertEqual(player.points, 51)
+
+    def test_check_twice(self):
+        player = Player()
+        ach = Achievement("Тест", "Описание", lambda p: True, 50)
+        self.assertTrue(ach.check(player))
+        self.assertFalse(ach.check(player))
+
+
+class TestQuest(unittest.TestCase):
+    """Проверяет класс Quest."""
+
+    def test_progress_clicks(self):
+        player = Player()
+        quest = Quest("Тест", "Описание", 3, "clicks", 100)
+        self.assertEqual(quest.get_progress(player), 0)
+        for _ in range(3):
+            player.click()
+        self.assertTrue(quest.check(player))
+        self.assertTrue(quest.completed)
+        self.assertEqual(player.completed_quests, 1)
+
+    def test_not_completed(self):
+        player = Player()
+        quest = Quest("Тест", "Описание", 10, "clicks", 100)
+        player.click()
+        self.assertFalse(quest.check(player))
+        self.assertFalse(quest.completed)
+
+
+
+class TestEvents(unittest.TestCase):
+    """Проверяет классы событий."""
+
+    def test_positive_event_multiplier(self):
+        event = PositiveEvent("Выходные", "Описание", 10, 1.5)
+        self.assertGreaterEqual(event.apply(), 1.0)
+
+    def test_negative_event_multiplier(self):
+        event = NegativeEvent("Коллоквиум", "Описание", 10, 0.65)
+        self.assertLessEqual(event.apply(), 1.0)
+
+    def test_positive_event_not_below_one(self):
+        event = PositiveEvent("Странное", "Описание", 10, 0.5)
+        self.assertEqual(event.apply(), 1.0)
+
+    def test_negative_event_not_above_one(self):
+        event = NegativeEvent("Странное", "Описание", 10, 1.5)
+        self.assertEqual(event.apply(), 1.0)
 
 if __name__ == "__main__":
     unittest.main()

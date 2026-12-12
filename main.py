@@ -32,8 +32,15 @@ def player_name(value):
     return name
 
 
-def parse_arguments():
-    """Разбирает параметры запуска игры."""
+def parse_arguments(argv=None):
+    """Разбирает параметры запуска игры.
+
+    Args:
+        argv: Список аргументов. Если не передан, используется sys.argv.
+
+    Returns:
+        Пространство имён с настройками игры.
+    """
     parser = argparse.ArgumentParser(
         description="Студент-кликер ДГТУ — настрой начальные параметры игры."
     )
@@ -46,7 +53,7 @@ def parse_arguments():
                         help="начальный пассивный доход (баллов в секунду)")
     parser.add_argument("--speed", type=positive_float, default=1.0,
                         help="скорость игрового времени (по умолчанию: 1.0; максимум: 5.0)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.speed > 5.0:
         parser.error("--speed должен быть в диапазоне от значения больше 0 до 5.0")
     return args

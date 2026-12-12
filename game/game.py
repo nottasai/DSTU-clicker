@@ -7,12 +7,12 @@ import sys
 from datetime import datetime
 import pygame
 
-from game.constants import *
-from game.utils import (
+from .constants import *
+from .utils import (
     format_number, draw_text, draw_center,
     draw_gradient, draw_panel
 )
-from game.entities import (
+from .entities import (
     Player, Upgrade, Achievement, Quest,
     GameEvent, PositiveEvent, NegativeEvent
 )
