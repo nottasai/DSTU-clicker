@@ -3,7 +3,7 @@
 import unittest
 from game.entities import (
     Player, Upgrade, Achievement, Quest,
-    PositiveEvent, NegativeEvent
+    PositiveEvent, NegativeEvent, GameEvent
 )
 
 class TestPlayer(unittest.TestCase):
@@ -144,7 +144,6 @@ class TestQuest(unittest.TestCase):
         self.assertFalse(quest.completed)
 
 
-
 class TestEvents(unittest.TestCase):
     """Проверяет классы событий."""
 
@@ -163,6 +162,14 @@ class TestEvents(unittest.TestCase):
     def test_negative_event_not_above_one(self):
         event = NegativeEvent("Странное", "Описание", 10, 1.5)
         self.assertEqual(event.apply(), 1.0)
+
+
+class TestGameEventBase(unittest.TestCase):
+    """Проверяет базовый класс GameEvent."""
+
+    def test_base_event_apply(self):
+        event = GameEvent("Базовое", "Описание", 10, 1.5, (0, 0, 0))
+        self.assertEqual(event.apply(), 1.5)
 
 if __name__ == "__main__":
     unittest.main()
