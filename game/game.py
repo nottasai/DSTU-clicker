@@ -8,8 +8,14 @@ from datetime import datetime
 import pygame
 
 from game.constants import *
-from game.utils import *
-from game.entities import *
+from game.utils import (
+    format_number, draw_text, draw_center,
+    draw_gradient, draw_panel
+)
+from game.entities import (
+    Player, Upgrade, Achievement, Quest,
+    GameEvent, PositiveEvent, NegativeEvent
+)
 from game.ui import Button
 
 
@@ -31,7 +37,11 @@ class StudentClicker:
     """Главное приложение: игровой цикл, экраны, сохранение и управление."""
 
     def __init__(self, args=None):
-        """Создаёт игру и применяет настройки командной строки."""
+        """Создаёт игру и применяет настройки командной строки.
+
+        Args:
+            args: Аргументы, возвращённые :func:`parse_arguments`.
+        """
         self.args = args if args is not None else _default_args()
         self.game_speed = self.args.speed
         self.session_started_at = datetime.now().astimezone().isoformat(timespec="seconds")
@@ -88,7 +98,6 @@ class StudentClicker:
             self.nickname = self.args.player
             self.awaiting_nickname = False
 
-
     def create_upgrades(self):
         """Создаёт список доступных улучшений."""
         return [
@@ -141,7 +150,6 @@ class StudentClicker:
         ]
         return [Achievement(*item) for item in conditions]
 
-
     def create_quests(self):
         """Создаёт список игровых заданий."""
         data = [
@@ -176,7 +184,6 @@ class StudentClicker:
             NegativeEvent("Пересдача", "Доход -25%, сила клика -10%", 15, 0.75, 0.90),
             NegativeEvent("Тяжёлая неделя", "Доход и сила клика -50%", 10, 0.5, 0.50),
         ]
-
 
     def write_log(self, message):
         """Добавляет запись о событии игры с ником игрока."""
@@ -392,80 +399,79 @@ class StudentClicker:
                 elif event.key == pygame.K_s and pygame.key.get_mods() & pygame.KMOD_CTRL:
                     self.save_game()
 
-        def draw_header(self):
-            """Отрисовывает верхнюю панель с ником, балансом и уровнем."""
-            pygame.draw.rect(self.screen, SIDEBAR, (0, 0, WIDTH, 112))
-            pygame.draw.line(self.screen, BORDER, (0, 111), (WIDTH, 111), 1)
+    def draw_header(self):
+        """Отрисовывает верхнюю панель с ником, балансом и уровнем."""
+        pygame.draw.rect(self.screen, SIDEBAR, (0, 0, WIDTH, 112))
+        pygame.draw.line(self.screen, BORDER, (0, 111), (WIDTH, 111), 1)
 
-            pygame.draw.circle(self.screen, BLUE, (53, 54), 25)
-            draw_center(self.screen, "D", self.font_large, WHITE, (53, 53))
-            draw_text(self.screen, "ДГТУ", self.font_medium, WHITE, 91, 29)
-            draw_text(self.screen, "STUDENT CLICKER", self.font_tiny, MUTED, 93, 61)
-            if self.nickname:
-                draw_text(self.screen, f"ИГРОК: {self.nickname}", self.font_small, CYAN, 390, 82)
+        pygame.draw.circle(self.screen, BLUE, (53, 54), 25)
+        draw_center(self.screen, "D", self.font_large, WHITE, (53, 53))
+        draw_text(self.screen, "ДГТУ", self.font_medium, WHITE, 91, 29)
+        draw_text(self.screen, "STUDENT CLICKER", self.font_tiny, MUTED, 93, 61)
+        if self.nickname:
+            draw_text(self.screen, f"ИГРОК: {self.nickname}", self.font_small, CYAN, 390, 82)
 
-            balance_rect = pygame.Rect(1040, 19, 370, 74)
-            draw_panel(self.screen, balance_rect, PANEL, BORDER, 14)
-            draw_text(self.screen, "ТВОИ БАЛЛЫ", self.font_tiny, MUTED, 1060, 30)
-            balance_image = self.font_large.render(format_number(self.player.points), True, YELLOW)
-            self.screen.blit(balance_image, balance_image.get_rect(midleft=(1060, 67)))
-            draw_text(self.screen, "НК", self.font_medium, YELLOW, 1370, 43)
+        balance_rect = pygame.Rect(1040, 19, 370, 74)
+        draw_panel(self.screen, balance_rect, PANEL, BORDER, 14)
+        draw_text(self.screen, "ТВОИ БАЛЛЫ", self.font_tiny, MUTED, 1060, 30)
+        balance_image = self.font_large.render(format_number(self.player.points), True, YELLOW)
+        self.screen.blit(balance_image, balance_image.get_rect(midleft=(1060, 67)))
+        draw_text(self.screen, "НК", self.font_medium, YELLOW, 1370, 43)
 
-            draw_text(self.screen, f"УРОВЕНЬ {self.player.level}", self.font_small, CYAN, 390, 25)
-            exp_needed = max(1, self.player.level * 100)
-            pygame.draw.rect(self.screen, (47, 59, 83), (390, 57, 360, 9), border_radius=5)
-            exp_width = int(360 * min(1, self.player.experience / exp_needed))
-            pygame.draw.rect(self.screen, CYAN, (390, 57, exp_width, 9), border_radius=5)
-            draw_text(self.screen, f"{self.player.experience}/{exp_needed} XP",
-                      self.font_tiny, MUTED, 765, 51)
+        draw_text(self.screen, f"УРОВЕНЬ {self.player.level}", self.font_small, CYAN, 390, 25)
+        exp_needed = max(1, self.player.level * 100)
+        pygame.draw.rect(self.screen, (47, 59, 83), (390, 57, 360, 9), border_radius=5)
+        exp_width = int(360 * min(1, self.player.experience / exp_needed))
+        pygame.draw.rect(self.screen, CYAN, (390, 57, exp_width, 9), border_radius=5)
+        draw_text(self.screen, f"{self.player.experience}/{exp_needed} XP",
+                  self.font_tiny, MUTED, 765, 51)
 
-        def draw_sidebar(self):
-            """Отрисовывает боковую навигацию и карточку игрока."""
-            pygame.draw.rect(self.screen, SIDEBAR, (0, 112, 260, HEIGHT - 112))
-            pygame.draw.line(self.screen, BORDER, (259, 112), (259, HEIGHT), 1)
+    def draw_sidebar(self):
+        """Отрисовывает боковую навигацию и карточку игрока."""
+        pygame.draw.rect(self.screen, SIDEBAR, (0, 112, 260, HEIGHT - 112))
+        pygame.draw.line(self.screen, BORDER, (259, 112), (259, HEIGHT), 1)
 
-            draw_text(self.screen, "МЕНЮ", self.font_tiny, MUTED, 34, 145)
-            mouse = pygame.mouse.get_pos()
-            for index, (key, label, icon) in enumerate(self.tabs):
-                rect = self.tab_rect(index)
-                selected = key == self.current_tab
-                hovered = rect.collidepoint(mouse)
-                if selected:
-                    pygame.draw.rect(self.screen, (34, 67, 103), rect, border_radius=12)
-                    pygame.draw.rect(self.screen, BLUE, (rect.x, rect.y + 10, 4, 38), border_radius=2)
-                elif hovered:
-                    pygame.draw.rect(self.screen, PANEL, rect, border_radius=12)
+        draw_text(self.screen, "МЕНЮ", self.font_tiny, MUTED, 34, 145)
+        mouse = pygame.mouse.get_pos()
+        for index, (key, label, icon) in enumerate(self.tabs):
+            rect = self.tab_rect(index)
+            selected = key == self.current_tab
+            hovered = rect.collidepoint(mouse)
+            if selected:
+                pygame.draw.rect(self.screen, (34, 67, 103), rect, border_radius=12)
+                pygame.draw.rect(self.screen, BLUE, (rect.x, rect.y + 10, 4, 38), border_radius=2)
+            elif hovered:
+                pygame.draw.rect(self.screen, PANEL, rect, border_radius=12)
 
-                color = WHITE if selected else MUTED
-                draw_center(self.screen, icon, self.font_medium, BLUE if selected else MUTED,
-                            (rect.x + 29, rect.centery))
-                draw_text(self.screen, label, self.font, color, rect.x + 57, rect.y + 17)
+            color = WHITE if selected else MUTED
+            draw_center(self.screen, icon, self.font_medium, BLUE if selected else MUTED,
+                        (rect.x + 29, rect.centery))
+            draw_text(self.screen, label, self.font, color, rect.x + 57, rect.y + 17)
 
-            card = pygame.Rect(25, 700, 210, 145)
-            draw_panel(self.screen, card, PANEL, BORDER, 15)
-            draw_text(self.screen, self.nickname or "ТВОЙ ПРОГРЕСС", self.font_tiny, MUTED, 42, 720)
-            draw_text(self.screen, f"Кликов: {format_number(self.player.total_clicks)}",
-                      self.font_small, WHITE, 42, 751)
-            effective_income = self.player.income * self.event_multiplier * self.idle_multiplier
-            draw_text(self.screen, f"Доход: {format_number(effective_income)}/сек",
-                      self.font_small, GREEN, 42, 779)
-            draw_text(self.screen, f"Улучшений: {self.player.total_purchases}",
-                      self.font_small, CYAN, 42, 807)
+        card = pygame.Rect(25, 700, 210, 145)
+        draw_panel(self.screen, card, PANEL, BORDER, 15)
+        draw_text(self.screen, self.nickname or "ТВОЙ ПРОГРЕСС", self.font_tiny, MUTED, 42, 720)
+        draw_text(self.screen, f"Кликов: {format_number(self.player.total_clicks)}",
+                  self.font_small, WHITE, 42, 751)
+        effective_income = self.player.income * self.event_multiplier * self.idle_multiplier
+        draw_text(self.screen, f"Доход: {format_number(effective_income)}/сек",
+                  self.font_small, GREEN, 42, 779)
+        draw_text(self.screen, f"Улучшений: {self.player.total_purchases}",
+                  self.font_small, CYAN, 42, 807)
 
-        def draw_page_title(self, title, subtitle):
-            """Отрисовывает заголовок и пояснение страницы."""
-            draw_text(self.screen, title, self.font_large, WHITE, 300, 145)
-            draw_text(self.screen, subtitle, self.font, MUTED, 302, 190)
+    def draw_page_title(self, title, subtitle):
+        """Отрисовывает заголовок и пояснение страницы."""
+        draw_text(self.screen, title, self.font_large, WHITE, 300, 145)
+        draw_text(self.screen, subtitle, self.font, MUTED, 302, 190)
 
-        def draw_stat_card(self, rect, title, value, note, accent):
-            """Отрисовывает карточку с игровой характеристикой."""
-            rect = pygame.Rect(rect)
-            draw_panel(self.screen, rect)
-            pygame.draw.circle(self.screen, accent, (rect.x + 29, rect.y + 31), 6)
-            draw_text(self.screen, title.upper(), self.font_tiny, MUTED, rect.x + 47, rect.y + 21)
-
-    draw_text(self.screen, value, self.font_large, WHITE, rect.x + 24, rect.y + 58)
-    draw_text(self.screen, note, self.font_small, accent, rect.x + 24, rect.y + 103)
+    def draw_stat_card(self, rect, title, value, note, accent):
+        """Отрисовывает карточку с игровой характеристикой."""
+        rect = pygame.Rect(rect)
+        draw_panel(self.screen, rect)
+        pygame.draw.circle(self.screen, accent, (rect.x + 29, rect.y + 31), 6)
+        draw_text(self.screen, title.upper(), self.font_tiny, MUTED, rect.x + 47, rect.y + 21)
+        draw_text(self.screen, value, self.font_large, WHITE, rect.x + 24, rect.y + 58)
+        draw_text(self.screen, note, self.font_small, accent, rect.x + 24, rect.y + 103)
 
     def draw_game(self):
         """Отрисовывает главный экран игрового процесса."""
@@ -535,87 +541,164 @@ class StudentClicker:
         save_button = Button((300, 815, 180, 48), "СОХРАНИТЬ", BLUE)
         save_button.draw(self.screen, self.font_small, pygame.mouse.get_pos())
 
-        def draw_upgrades(self):
-            """Отрисовывает список доступных улучшений."""
-            self.draw_page_title("МАГАЗИН УЛУЧШЕНИЙ",
-                                 "Покупай полезные вещи и превращай студенческую жизнь в успех.")
-            visible_top = 215
-            visible_bottom = 835
-            old_clip = self.screen.get_clip()
-            self.screen.set_clip(pygame.Rect(285, visible_top, 1090, visible_bottom - visible_top))
+    def draw_upgrades(self):
+        """Отрисовывает список доступных улучшений."""
+        self.draw_page_title("МАГАЗИН УЛУЧШЕНИЙ",
+                             "Покупай полезные вещи и превращай студенческую жизнь в успех.")
+        visible_top = 215
+        visible_bottom = 835
+        old_clip = self.screen.get_clip()
+        self.screen.set_clip(pygame.Rect(285, visible_top, 1090, visible_bottom - visible_top))
 
-            for index, item in enumerate(self.upgrades):
-                y = 220 + index * 76 - self.scroll_offset
-                rect = pygame.Rect(300, y, 1060, 64)
-                if rect.bottom < visible_top or rect.top > visible_bottom:
-                    continue
-                draw_panel(self.screen, rect, PANEL, BORDER, 13)
-                pygame.draw.circle(self.screen, item.color, (rect.x + 30, rect.centery), 13)
-                draw_center(self.screen, item.icon, self.font_small, DARK, (rect.x + 30, rect.centery))
-                draw_text(self.screen, f"{item.name}  ·  ур. {item.level}",
-                          self.font, WHITE, rect.x + 58, rect.y + 9)
-                draw_text(self.screen, item.description, self.font_small, MUTED,
-                          rect.x + 58, rect.y + 36)
-                bonus = f"+{item.bonus:g} " + ("к силе клика" if item.kind == "click" else "баллов/сек")
-                draw_text(self.screen, bonus, self.font_small, item.color, 790, rect.y + 22)
-                affordable = self.player.points >= item.price
-                button = Button((1115, y + 10, 220, 44),
-                                "Купить · " + format_number(item.price),
-                                GREEN if affordable else (65, 75, 96),
-                                DARK if affordable else MUTED)
-                button.draw(self.screen, self.font_small, pygame.mouse.get_pos(), 9)
+        for index, item in enumerate(self.upgrades):
+            y = 220 + index * 76 - self.scroll_offset
+            rect = pygame.Rect(300, y, 1060, 64)
+            if rect.bottom < visible_top or rect.top > visible_bottom:
+                continue
+            draw_panel(self.screen, rect, PANEL, BORDER, 13)
+            pygame.draw.circle(self.screen, item.color, (rect.x + 30, rect.centery), 13)
+            draw_center(self.screen, item.icon, self.font_small, DARK, (rect.x + 30, rect.centery))
+            draw_text(self.screen, f"{item.name}  ·  ур. {item.level}",
+                      self.font, WHITE, rect.x + 58, rect.y + 9)
+            draw_text(self.screen, item.description, self.font_small, MUTED,
+                      rect.x + 58, rect.y + 36)
+            bonus = f"+{item.bonus:g} " + ("к силе клика" if item.kind == "click" else "баллов/сек")
+            draw_text(self.screen, bonus, self.font_small, item.color, 790, rect.y + 22)
+            affordable = self.player.points >= item.price
+            button = Button((1115, y + 10, 220, 44),
+                            "Купить · " + format_number(item.price),
+                            GREEN if affordable else (65, 75, 96),
+                            DARK if affordable else MUTED)
+            button.draw(self.screen, self.font_small, pygame.mouse.get_pos(), 9)
 
-            self.screen.set_clip(old_clip)
-            draw_text(self.screen, "Прокручивай список колёсиком мыши",
-                      self.font_tiny, MUTED, 305, 855)
+        self.screen.set_clip(old_clip)
+        draw_text(self.screen, "Прокручивай список колёсиком мыши",
+                  self.font_tiny, MUTED, 305, 855)
 
-        def draw_quests(self):
-            """Отрисовывает задания и их прогресс."""
-            self.draw_page_title("ЗАДАНИЯ",
-                                 "Выполняй цели, получай награды и доказывай, что ты не зря поступил в ДГТУ.")
-            old_clip = self.screen.get_clip()
-            self.screen.set_clip(pygame.Rect(285, 215, 1090, 620))
-            for index, quest in enumerate(self.quests):
-                y = 220 + index * 105 - self.scroll_offset
-                rect = pygame.Rect(300, y, 1060, 88)
-                if rect.bottom < 215 or rect.top > 835:
-                    continue
-                draw_panel(self.screen, rect, PANEL, BORDER, 14)
-                color = GREEN if quest.completed else BLUE
-                pygame.draw.circle(self.screen, color, (rect.x + 30, rect.y + 30), 8)
-                draw_text(self.screen, quest.name, self.font_medium, WHITE, rect.x + 55, rect.y + 12)
-                draw_text(self.screen, quest.description, self.font_small, MUTED,
-                          rect.x + 55, rect.y + 47)
-                progress = min(quest.target, quest.get_progress(self.player))
-                percent = min(1, progress / max(1, quest.target))
-                pygame.draw.rect(self.screen, (49, 61, 84), (rect.x + 55, rect.y + 72, 560, 6), border_radius=3)
-                pygame.draw.rect(self.screen, color, (rect.x + 55, rect.y + 72, int(560 * percent), 6), border_radius=3)
-                status = "ВЫПОЛНЕНО" if quest.completed else f"{format_number(progress)} / {format_number(quest.target)}"
-                draw_text(self.screen, status, self.font_small, color, 860, rect.y + 30)
-                draw_text(self.screen, f"+{quest.reward} баллов", self.font, YELLOW, 1110, rect.y + 30)
-            self.screen.set_clip(old_clip)
-            draw_text(self.screen, "Колёсико мыши — прокрутка заданий",
-                      self.font_tiny, MUTED, 305, 855)
+    def draw_quests(self):
+        """Отрисовывает задания и их прогресс."""
+        self.draw_page_title("ЗАДАНИЯ",
+                             "Выполняй цели, получай награды и доказывай, что ты не зря поступил в ДГТУ.")
+        old_clip = self.screen.get_clip()
+        self.screen.set_clip(pygame.Rect(285, 215, 1090, 620))
+        for index, quest in enumerate(self.quests):
+            y = 220 + index * 105 - self.scroll_offset
+            rect = pygame.Rect(300, y, 1060, 88)
+            if rect.bottom < 215 or rect.top > 835:
+                continue
+            draw_panel(self.screen, rect, PANEL, BORDER, 14)
+            color = GREEN if quest.completed else BLUE
+            pygame.draw.circle(self.screen, color, (rect.x + 30, rect.y + 30), 8)
+            draw_text(self.screen, quest.name, self.font_medium, WHITE, rect.x + 55, rect.y + 12)
+            draw_text(self.screen, quest.description, self.font_small, MUTED,
+                      rect.x + 55, rect.y + 47)
+            progress = min(quest.target, quest.get_progress(self.player))
+            percent = min(1, progress / max(1, quest.target))
+            pygame.draw.rect(self.screen, (49, 61, 84), (rect.x + 55, rect.y + 72, 560, 6), border_radius=3)
+            pygame.draw.rect(self.screen, color, (rect.x + 55, rect.y + 72, int(560 * percent), 6), border_radius=3)
+            status = "ВЫПОЛНЕНО" if quest.completed else f"{format_number(progress)} / {format_number(quest.target)}"
+            draw_text(self.screen, status, self.font_small, color, 860, rect.y + 30)
+            draw_text(self.screen, f"+{quest.reward} баллов", self.font, YELLOW, 1110, rect.y + 30)
+        self.screen.set_clip(old_clip)
+        draw_text(self.screen, "Колёсико мыши — прокрутка заданий",
+                  self.font_tiny, MUTED, 305, 855)
 
-    cards = [
-        ("Всего кликов", format_number(self.player.total_clicks), "Нажатий по кнопке", BLUE),
-        ("Всего заработано", format_number(self.player.total_earned), "Баллов за всё время", YELLOW),
-        ("Потрачено", format_number(self.player.total_spent), "Инвестиции в развитие", ORANGE),
-        ("Покупки", str(self.player.total_purchases), "Уровни улучшений", GREEN),
-        ("Уровень", str(self.player.level), "Твой академический уровень", CYAN),
-        ("Выполнено заданий", str(self.player.completed_quests), "Закрытые цели", PURPLE),
-        ("Сила клика", format_number(self.player.click_power), "Баллов за нажатие", BLUE),
-        ("Пассивный доход", format_number(self.player.income), "Баллов в секунду", GREEN),
-    ]
-    for index, (name, value, note, color) in enumerate(cards):
-        col = index % 2
-        row = index // 2
-        x = 300 + col * 540
-        y = 235 + row * 145
-        self.draw_stat_card((x, y, 510, 120), name, value, note, color)
+    def draw_achievements(self):
+        """Отрисовывает список достижений."""
+        self.draw_page_title("ДОСТИЖЕНИЯ",
+                             "Собери коллекцию наград и стань легендой своего факультета.")
+        unlocked = sum(1 for item in self.achievements if item.unlocked)
+        draw_text(self.screen, f"Открыто: {unlocked} / {len(self.achievements)}",
+                  self.font, YELLOW, 1130, 190)
 
-    save_button = Button((300, 835, 180, 48), "СОХРАНИТЬ", BLUE)
-    save_button.draw(self.screen, self.font_small, pygame.mouse.get_pos())
+        old_clip = self.screen.get_clip()
+        self.screen.set_clip(pygame.Rect(285, 215, 1090, 620))
+        for index, item in enumerate(self.achievements):
+            col = index % 2
+            row = index // 2
+            x = 300 + col * 535
+            y = 220 + row * 91 - self.scroll_offset
+            rect = pygame.Rect(x, y, 515, 76)
+            if rect.bottom < 215 or rect.top > 835:
+                continue
+            color = YELLOW if item.unlocked else (77, 88, 110)
+            draw_panel(self.screen, rect, PANEL if item.unlocked else (23, 31, 49), BORDER, 12)
+            pygame.draw.circle(self.screen, color, (rect.x + 31, rect.centery), 13)
+            draw_center(self.screen, "СТ", self.font, DARK, (rect.x + 31, rect.centery))
+            title_color = WHITE if item.unlocked else MUTED
+            draw_text(self.screen, item.name, self.font, title_color, rect.x + 58, rect.y + 10)
+            draw_text(self.screen, item.description, self.font_tiny, MUTED, rect.x + 58, rect.y + 42)
+            draw_text(self.screen, f"+{item.reward}", self.font_small,
+                      GREEN if item.unlocked else MUTED, rect.right - 75, rect.y + 27)
+        self.screen.set_clip(old_clip)
+        draw_text(self.screen, "Колёсико мыши — прокрутка достижений",
+                  self.font_tiny, MUTED, 305, 855)
+
+    def draw_events(self):
+        """Отрисовывает активное событие и полный список событий."""
+        self.draw_page_title(
+            "СОБЫТИЯ УНИВЕРСИТЕТА",
+            "Случайные временные события запускаются по таймеру и могут повторяться."
+        )
+        active_rect = pygame.Rect(300, 230, 1060, 175)
+        draw_panel(self.screen, active_rect, PANEL, BORDER, 20)
+
+        if self.active_event:
+            event = self.active_event
+            draw_text(self.screen, "СЕЙЧАС ПРОИСХОДИТ", self.font_tiny, MUTED, 335, 255)
+            draw_text(self.screen, event.name, self.font_large, event.color, 335, 290)
+            draw_text(self.screen, event.description, self.font, WHITE, 335, 340)
+            draw_text(self.screen, f"Осталось {self.event_time:.1f} сек.",
+                      self.font_small, MUTED, 335, 375)
+        else:
+            draw_text(self.screen, "СЕЙЧАС ТИХО В КОРИДОРАХ",
+                      self.font_large, WHITE, 335, 270)
+            draw_text(self.screen,
+                      f"Следующее событие примерно через {self.event_wait:.0f} сек.",
+                      self.font, MUTED, 335, 325)
+            draw_text(self.screen, "События выбираются случайно и могут выпадать повторно.",
+                      self.font_small, MUTED, 335, 360)
+
+        draw_text(self.screen, "ПОЛНЫЙ СПИСОК СОБЫТИЙ",
+                  self.font_medium, WHITE, 300, 440)
+        draw_text(self.screen,
+                  "Все события появляются случайно по таймеру. Ограничений по числу повторений нет.",
+                  self.font_small, MUTED, 302, 475)
+
+        for index, event in enumerate(self.events):
+            col = index % 2
+            row = index // 2
+            x = 300 + col * 540
+            y = 520 + row * 57
+            rect = pygame.Rect(x, y, 520, 47)
+            draw_panel(self.screen, rect, PANEL, BORDER, 10)
+            pygame.draw.circle(self.screen, event.color, (x + 22, y + 23), 6)
+            draw_text(self.screen, event.name, self.font_small, WHITE, x + 42, y + 5)
+            draw_text(self.screen, event.description, self.font_tiny, MUTED, x + 42, y + 26)
+
+    def draw_stats(self):
+        """Отрисовывает статистику игрока."""
+        self.draw_page_title("СТАТИСТИКА ИГРОКА",
+                             "Посмотри, насколько далеко ты продвинулся с первого клика.")
+        cards = [
+            ("Всего кликов", format_number(self.player.total_clicks), "Нажатий по кнопке", BLUE),
+            ("Всего заработано", format_number(self.player.total_earned), "Баллов за всё время", YELLOW),
+            ("Потрачено", format_number(self.player.total_spent), "Инвестиции в развитие", ORANGE),
+            ("Покупки", str(self.player.total_purchases), "Уровни улучшений", GREEN),
+            ("Уровень", str(self.player.level), "Твой академический уровень", CYAN),
+            ("Выполнено заданий", str(self.player.completed_quests), "Закрытые цели", PURPLE),
+            ("Сила клика", format_number(self.player.click_power), "Баллов за нажатие", BLUE),
+            ("Пассивный доход", format_number(self.player.income), "Баллов в секунду", GREEN),
+        ]
+        for index, (name, value, note, color) in enumerate(cards):
+            col = index % 2
+            row = index // 2
+            x = 300 + col * 540
+            y = 235 + row * 145
+            self.draw_stat_card((x, y, 510, 120), name, value, note, color)
+
+        save_button = Button((300, 835, 180, 48), "СОХРАНИТЬ", BLUE)
+        save_button.draw(self.screen, self.font_small, pygame.mouse.get_pos())
 
     def draw_nickname_screen(self):
         """Отрисовывает экран ввода ника при первом запуске."""
